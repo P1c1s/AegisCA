@@ -1,9 +1,28 @@
 # public/.htaccess
+# Enable the Apache URL rewriting engine for front-controller routing.
 RewriteEngine On
 
-# Se la risorsa richiesta non è un file reale...
+# Skip rewriting if the requested path points to an existing regular file on disk.
 RewriteCond %{REQUEST_FILENAME} !-f
-# ...e non è una cartella reale...
+# Skip rewriting if the requested path points to an existing directory on disk.
 RewriteCond %{REQUEST_FILENAME} !-d
-# ...invia la richiesta a index.php
+# Route all other requests to index.php, preserving query string parameters and stopping further rule evaluation.
 RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
+
+# --- Security Headers ---
+# Wrap header directives in mod_headers check so configuration remains safe even if the module is disabled.
+<IfModule mod_headers.c>
+    # Enforce a strict Content Security Policy (CSP): restrict resources to the same origin by default,
+    # disallow inline scripts/styles and eval(), block framing, and restrict base URLs and form targets.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+
+    # Prevent browsers from MIME-sniffing responses away from the declared Content-Type, reducing XSS risk.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Prevent the site from being embedded inside <frame> or <iframe> elements to mitigate clickjacking attacks.
+    Header always set X-Frame-Options "DENY"
+
+    # Instruct browsers to access the application only over HTTPS for one year, including subdomains.
+    # Only enable once HTTPS is verified across the entire application and subdomains.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
