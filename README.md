@@ -56,6 +56,7 @@ For seamless local traffic routing, we highly recommend pairing Aegis CA with [N
 * Password changes directly from the admin area.
 * Secure session management with access control on all protected pages.
 * Multi-admin support.
+* Defense-in-depth HTTP security headers via `.htaccess`, including a strict Content Security Policy (`script-src 'self'`, `style-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Strict-Transport-Security` (HSTS) for HTTPS deployments.
 
 <!-- PLACEHOLDER -->
 
