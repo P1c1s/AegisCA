@@ -30,8 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="login-body-wrapper" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
-    <div class="panel" style="width:100%; max-width:400px; margin-bottom:0;">
+<div class="login-body-wrapper">
+    <div class="panel auth-panel">
         
         <div class="login-brand">
             <div class="logo">
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
 
-        <h2 style="text-align:center; font-size:1.3rem; margin-bottom:1.5rem;"><?= __('signup_title', 'Sign up to AegisCA') ?></h2>
+        <h2 class="auth-heading"><?= __('signup_title', 'Sign up to AegisCA') ?></h2>
         
         <?php if ($msg): ?>
             <div class="alert alert-<?= $type ?>"><?= htmlspecialchars($msg) ?></div>
@@ -49,19 +49,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- Campo Token CSRF -->
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
 
-            <div class="form-group" style="margin-bottom:1rem;">
+            <div class="form-group mb-1">
                 <label><?= __('signup_label_username', 'Username') ?></label>
                 <input type="text" name="username" placeholder="<?= __('signup_ph_username', 'Enter username') ?>" required>
             </div>
-            <div class="form-group" style="margin-bottom:1.5rem;">
+            <div class="form-group mb-1-5">
                 <label><?= __('signup_label_password', 'Password') ?></label>
                 <input type="password" name="password" placeholder="<?= __('signup_ph_password', 'Enter password') ?>" required>
             </div>
-            <button type="submit" class="btn" style="width:100%;"><?= __('signup_btn_submit', 'Sign Up') ?></button>
+            <button type="submit" class="btn btn-block"><?= __('signup_btn_submit', 'Sign Up') ?></button>
         </form>
         
-        <p style="margin-top:1rem; font-size:0.85rem; text-align:center;">
-            <a href="index.php?page=login" style="color:var(--accent); text-decoration:none;"><?= __('signup_back_to_login', 'Back to Login') ?></a>
+        <p class="auth-footer-link">
+            <a href="index.php?page=login"><?= __('signup_back_to_login', 'Back to Login') ?></a>
         </p>
     </div>
 </div>

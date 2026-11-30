@@ -116,7 +116,7 @@ $certs = $pdo->query("SELECT c.*, ca.common_name as ca_name FROM certificates c 
                     </select>
                 </div>
 
-                <div class="form-group" id="ecc_options_wrapper" style="display: none;">
+                <div class="form-group hidden" id="ecc_options_wrapper">
                     <label for="key_curve_ecc"><?= __('manage_certs_label_ecc_curve', 'Curve Type (ECC):') ?></label>
                     <select name="key_curve_ecc" id="key_curve_ecc">
                         <option value="prime256v1" selected><?= __('manage_certs_ecc_p256', 'prime256v1 (NIST P-256 - Standard & Fast)') ?></option>
@@ -154,7 +154,7 @@ $certs = $pdo->query("SELECT c.*, ca.common_name as ca_name FROM certificates c 
                 </div>
             </div>
 
-            <div class="form-group full-width" style="margin-bottom:1rem;">
+            <div class="form-group full-width mb-1">
                 <label><?= __('manage_certs_label_san', 'Subject Alternative Names (SAN) - Comma separated (IP or DNS)') ?></label>
                 <input type="text" name="san" placeholder="<?= __('manage_certs_ph_san', '*.freshrss.hole, 192.168.1.50, freshrss.hole') ?>">
             </div>
@@ -184,12 +184,12 @@ $certs = $pdo->query("SELECT c.*, ca.common_name as ca_name FROM certificates c 
                 ?>
                 <tr>
                     <td><strong><a href="http://<?=htmlspecialchars($cert['common_name'])?>"><?=htmlspecialchars($cert['common_name'])?></a></strong></td>
-                    <td><span style="color:var(--accent);"><?=htmlspecialchars($cert['ca_name'])?></span></td>
+                    <td><span class="text-accent"><?=htmlspecialchars($cert['ca_name'])?></span></td>
                     <td><small><?=htmlspecialchars($cert['san_dns'] ?? '')?></small></td>
                     <td><?=htmlspecialchars($cert['valid_to'])?></td>
                     <td>
-                        <span class="badge" style="background-color: #0284c7; color: #fff; font-weight: bold; margin-right: 5px;"><?=$algo?></span>
-                        <span class="badge" style="background-color: #475569; color: #fff;"><?=intval($cert['key_bits'])?> bit</span>
+                        <span class="badge badge-algo"><?=$algo?></span>
+                        <span class="badge badge-bits"><?=intval($cert['key_bits'])?> bit</span>
                     </td>
                     <td>
                         <span class="badge <?=$isExpired ? 'badge-danger' : 'badge-success'?>">
@@ -198,10 +198,10 @@ $certs = $pdo->query("SELECT c.*, ca.common_name as ca_name FROM certificates c 
                     </td>
                     <td>
                         <a href="index.php?action=download&type=cert_cert&id=<?=$cert['id']?>" class="btn btn-sm"><?= __('manage_certs_btn_export_crt', 'Export CRT') ?></a>
-                        <a href="index.php?action=download&type=cert_key&id=<?=$cert['id']?>" class="btn btn-sm" style="background-color:#64748b;"><?= __('manage_certs_btn_export_key', 'Export KEY') ?></a>
+                        <a href="index.php?action=download&type=cert_key&id=<?=$cert['id']?>" class="btn btn-sm btn-slate"><?= __('manage_certs_btn_export_key', 'Export KEY') ?></a>
                         
                         <!-- Form di eliminazione protetto da CSRF -->
-                        <form method="POST" style="display:inline-block;" onsubmit="return confirm('<?= __('manage_certs_confirm_delete', 'Are you sure you want to delete this certificate?') ?>')">
+                        <form method="POST" class="inline-form" data-confirm="<?= htmlspecialchars(__('manage_certs_confirm_delete', 'Are you sure you want to delete this certificate?'), ENT_QUOTES, 'UTF-8') ?>">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
                             <input type="hidden" name="delete_cert_id" value="<?=$cert['id']?>">
                             <button type="submit" class="btn btn-sm btn-danger"><?= __('manage_certs_btn_delete', 'Delete') ?></button>
@@ -213,26 +213,3 @@ $certs = $pdo->query("SELECT c.*, ca.common_name as ca_name FROM certificates c 
         </table>
     </div>
 </div>
-
-<script>
-document.getElementById('certForm').addEventListener('submit', function() {
-    const pwdInput = document.getElementById('ca_password');
-    setTimeout(() => {
-        pwdInput.value = '';
-    }, 100);
-});
-
-// Gestione condizionale del pannello RSA bits vs ECC Curves
-document.getElementById('key_type').addEventListener('change', function() {
-    const rsaWrapper = document.getElementById('rsa_options_wrapper');
-    const eccWrapper = document.getElementById('ecc_options_wrapper');
-    
-    if (this.value === 'ecc') {
-        rsaWrapper.style.display = 'none';
-        eccWrapper.style.display = 'block';
-    } else {
-        rsaWrapper.style.display = 'block';
-        eccWrapper.style.display = 'none';
-    }
-});
-</script>

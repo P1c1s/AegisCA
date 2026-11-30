@@ -11,6 +11,9 @@
     --border: #334155;
     --success: #10b981;
     --danger: #ef4444;
+    --info: #0284c7;
+    --slate: #475569;
+    --slate-light: #64748b;
 }
 
 * {
@@ -42,12 +45,66 @@ h3 {
     padding: 0 1rem;
 }
 
+.container-sm {
+    max-width: 500px;
+}
+
 .panel {
     background-color: var(--panel-dark);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 1.5rem;
     margin-bottom: 2rem;
+}
+
+.welcome-block {
+    margin-bottom: 2rem;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.inline-form {
+    display: inline-block;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-1-2 {
+    margin-bottom: 1.2rem;
+}
+
+.mb-1-5 {
+    margin-bottom: 1.5rem;
+}
+
+.mb-15px {
+    margin-bottom: 15px;
+}
+
+.mb-20px {
+    margin-bottom: 20px;
+}
+
+.field-help {
+    color: var(--text-muted);
+    display: block;
+    margin-top: 4px;
 }
 
 
@@ -80,31 +137,23 @@ h3 {
     border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
-    /* Centra verticalmente (asse Y) */
     justify-content: space-between;
-    /* Mantiene Logo a sx e Link a dx */
     padding: 0.5rem 2rem;
 }
 
 .footer-meta {
-    /* Posizionamento assoluto per essere SEMPRE al centro esatto della barra */
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    /* Centra perfettamente su X e Y */
-
     font-size: 0.9rem;
     color: var(--text-muted, #888);
     line-height: 1.3;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* Centra il testo interno */
     text-align: center;
     pointer-events: auto;
-    /* Mantiene i link cliccabili */
 }
 
 .footer-meta p {
@@ -124,7 +173,6 @@ h3 {
 
 .footer-meta .update-badge {
     color: #28a745;
-    /* Verde per far risaltare l'aggiornamento */
     font-weight: bold;
     text-decoration: none;
     margin-left: 4px;
@@ -185,6 +233,11 @@ h3 {
     margin-bottom: 1rem;
 }
 
+.form-grid-import {
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 20px;
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
@@ -235,10 +288,39 @@ select:focus {
     border-radius: 4px;
     cursor: pointer;
     transition: background 0.2s;
+    text-align: center;
 }
 
 .btn:hover {
     background-color: var(--accent-hover);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-info {
+    background-color: var(--info);
+}
+
+.btn-info:hover {
+    background-color: #0369a1;
+}
+
+.btn-secondary {
+    background-color: var(--slate);
+}
+
+.btn-secondary:hover {
+    background-color: #334155;
+}
+
+.btn-slate {
+    background-color: var(--slate-light);
+}
+
+.btn-slate:hover {
+    background-color: #475569;
 }
 
 .btn-danger {
@@ -283,8 +365,9 @@ td a {
     color: white !important;
 }
 
+
 /* ==========================================================================
-   7. COMPONENTS (Badge e Alert Box)
+   7. COMPONENTS (Badge, Alert Box, Dashboard Stats & Quick Actions)
    ========================================================================== */
 /* Badges */
 .badge {
@@ -303,6 +386,18 @@ td a {
 .badge-danger {
     color: var(--danger);
     background-color: rgba(239, 68, 68, 0.2);
+}
+
+.badge-algo {
+    background-color: var(--info);
+    color: #fff;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.badge-bits {
+    background-color: var(--slate);
+    color: #fff;
 }
 
 /* Alert Boxes */
@@ -325,9 +420,69 @@ td a {
     border: 1px solid var(--danger);
 }
 
+.alert-info {
+    color: #38bdf8;
+    background-color: rgba(2, 132, 199, 0.15);
+    border: 1px solid var(--info);
+}
+
+/* Dashboard Stats */
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+}
+
+.stat-card--accent {
+    border-left-color: var(--accent);
+}
+
+.stat-card--info {
+    border-left-color: #0284c7;
+}
+
+.stat-card--success {
+    border-left-color: #22c55e;
+}
+
+.stat-card--danger {
+    border-left-color: #ef4444;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    margin: 10px 0 0 0;
+}
+
+.stat-value--success {
+    color: #22c55e;
+}
+
+.stat-value--danger {
+    color: #ef4444;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
 
 /* ==========================================================================
-   8. PAGES SPECIFIC (Schermata di Login / Registrazione)
+   8. PAGES SPECIFIC (Schermata di Login / Registrazione / 404)
    ========================================================================== */
 .login-body {
     display: flex;
@@ -337,10 +492,27 @@ td a {
     padding: 1rem;
 }
 
-/* Nuova regola ad-hoc per supportare l'architettura a controller */
-.login-body-wrapper {
+.login-body-wrapper,
+.not-found-body-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
     margin-top: -70px;
-    /* Annulla il padding superiore del body globale */
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0;
+}
+
+.not-found-panel {
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 0;
+    text-align: center;
 }
 
 .login-brand {
@@ -349,8 +521,62 @@ td a {
     margin-bottom: 1.5rem;
 }
 
+.login-brand--compact {
+    margin-bottom: 1rem;
+}
+
 .login-brand .logo {
     font-size: 46px;
+}
+
+.logo-img--lg {
+    max-height: 60px;
+    height: auto;
+}
+
+.auth-heading {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-footer-link {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.auth-footer-link a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.auth-footer-link a:hover {
+    text-decoration: underline;
+}
+
+.not-found-code {
+    font-size: 4rem;
+    margin: 0;
+    color: #e74c3c;
+    line-height: 1;
+}
+
+.not-found-title {
+    font-size: 1.3rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.not-found-desc {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.not-found-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
 }
 
 
@@ -437,7 +663,8 @@ td a {
         font-size: 1.3rem;
     }
 
-    .form-grid {
+    .form-grid,
+    .form-grid-import {
         grid-template-columns: 1fr;
     }
 

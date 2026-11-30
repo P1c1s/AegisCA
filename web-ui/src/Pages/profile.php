@@ -76,7 +76,7 @@ if (isset($_SESSION['flash_msg'])) {
 $current_lang = $_SESSION['lang'] ?? 'en';
 ?>
 
-<div class="container" style="max-width: 500px;">
+<div class="container container-sm">
     <div class="panel">
         <h3><?= __('profile_title', 'User Settings') ?></h3>
         
@@ -89,7 +89,7 @@ $current_lang = $_SESSION['lang'] ?? 'en';
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
 
             <!-- Selezione Lingua -->
-            <div class="form-group" style="margin-bottom:1.2rem;">
+            <div class="form-group mb-1-2">
                 <label><?= __('profile_label_language', 'Interface Language') ?></label>
                 <select name="default_lang" required>
                     <option value="de" <?= $current_lang === 'de' ? 'selected' : '' ?>>🇩🇪 Deutsch (DE)</option>
@@ -106,12 +106,12 @@ $current_lang = $_SESSION['lang'] ?? 'en';
             </div>
 
             <!-- Nuova Password -->
-            <div class="form-group" style="margin-bottom:1.5rem;">
+            <div class="form-group mb-1-5">
                 <label><?= __('profile_label_new_password', 'New Password (leave blank to keep current)') ?></label>
                 <input type="password" name="new_password" placeholder="<?= __('profile_ph_new_password', 'Enter new password') ?>" minlength="8">
             </div>
 
-            <button type="submit" class="btn" style="width:100%;"><?= __('profile_btn_submit', 'Save Changes') ?></button>
+            <button type="submit" class="btn btn-block"><?= __('profile_btn_submit', 'Save Changes') ?></button>
         </form>
     </div>
 </div>

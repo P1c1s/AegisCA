@@ -59,7 +59,7 @@ $cas = $pdo->query("SELECT id, common_name FROM cas ORDER BY common_name ASC")->
         <div class="alert alert-<?=$type?>"><?=htmlspecialchars($msg)?></div>
     <?php endif; ?>
 
-    <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px;">
+    <div class="form-grid form-grid-import">
         
         <!-- Form Importazione Root CA -->
         <div class="panel">
@@ -68,14 +68,14 @@ $cas = $pdo->query("SELECT id, common_name FROM cas ORDER BY common_name ASC")->
                 <!-- Campo Token CSRF -->
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
 
-                <div class="form-group" style="margin-bottom: 15px;">
+                <div class="form-group mb-15px">
                     <label><?= __('import_ca_cert_label', 'CA Certificate (.crt, .pem, .cer) *') ?></label>
                     <input type="file" name="ca_cert" accept=".crt,.pem,.cer" required>
                 </div>
-                <div class="form-group" style="margin-bottom: 20px;">
+                <div class="form-group mb-20px">
                     <label>
                         <?= __('import_ca_key_label', 'CA Private Key (.key, .pem)') ?> 
-                        <small style="color: var(--text-muted);">(<?= __('import_optional', 'Optional') ?>)</small>
+                        <small class="text-muted">(<?= __('import_optional', 'Optional') ?>)</small>
                     </label>
                     <input type="file" name="ca_key" accept=".key,.pem">
                 </div>
@@ -90,7 +90,7 @@ $cas = $pdo->query("SELECT id, common_name FROM cas ORDER BY common_name ASC")->
                 <!-- Campo Token CSRF -->
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
 
-                <div class="form-group" style="margin-bottom: 15px;">
+                <div class="form-group mb-15px">
                     <label><?= __('import_select_ca_label', 'Associate with Signing CA *') ?></label>
                     <select name="ca_id" required>
                         <option value="" disabled selected>-- <?= __('import_select_ca_placeholder', 'Select CA') ?> --</option>
@@ -99,25 +99,25 @@ $cas = $pdo->query("SELECT id, common_name FROM cas ORDER BY common_name ASC")->
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
+                <div class="form-group mb-15px">
                     <label><?= __('import_cert_file_label', 'Certificate (.crt, .pem) *') ?></label>
                     <input type="file" name="cert_file" accept=".crt,.pem" required>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
+                <div class="form-group mb-15px">
                     <label>
                         <?= __('import_cert_key_label', 'Private Key (.key)') ?> 
-                        <small style="color: var(--text-muted);">(<?= __('import_optional', 'Optional') ?>)</small>
+                        <small class="text-muted">(<?= __('import_optional', 'Optional') ?>)</small>
                     </label>
                     <input type="file" name="cert_key" accept=".key">
                 </div>
-                <div class="form-group" style="margin-bottom: 20px;">
+                <div class="form-group mb-20px">
                     <label>
                         <?= __('import_san_label', 'Subject Alternative Names (SAN)') ?> 
-                        <small style="color: var(--text-muted);">(<?= __('import_san_help', 'Optional, comma separated') ?>)</small>
+                        <small class="text-muted">(<?= __('import_san_help', 'Optional, comma separated') ?>)</small>
                     </label>
                     <input type="text" name="san_dns" placeholder="<?= __('import_san_placeholder', 'example.local, *.example.local, 192.168.1.100') ?>">
                 </div>
-                <button type="submit" name="import_cert" class="btn" style="background-color: #0284c7;"><?= __('import_btn_cert', 'Import Certificate') ?></button>
+                <button type="submit" name="import_cert" class="btn btn-info"><?= __('import_btn_cert', 'Import Certificate') ?></button>
             </form>
         </div>
 

@@ -123,7 +123,7 @@ $cas = $pdo->query("SELECT * FROM cas ORDER BY created_at DESC")->fetchAll();
                     </select>
                 </div>
 
-                <div class="form-group" id="ecc_options_wrapper" style="display: none;">
+                <div class="form-group hidden" id="ecc_options_wrapper">
                     <label for="key_curve_ecc"><?= __('manage_ca_label_ecc_curve', 'Curve Type (ECC):') ?></label>
                     <select name="key_curve_ecc" id="key_curve_ecc">
                         <option value="prime256v1" selected><?= __('manage_ca_ecc_p256', 'prime256v1 (NIST P-256 - Standard)') ?></option>
@@ -139,10 +139,10 @@ $cas = $pdo->query("SELECT * FROM cas ORDER BY created_at DESC")->fetchAll();
             </div>
 
             <!-- Campo Password sempre visibile e opzionale -->
-            <div class="form-group" style="margin-bottom: 1.5rem;">
+            <div class="form-group mb-1-5">
                 <label for="ca_password"><?= __('manage_ca_label_password', 'CA Password (Optional)') ?></label>
                 <input type="password" name="ca_password" id="ca_password" placeholder="<?= __('manage_ca_placeholder_password', 'Leave blank if you do not want to protect key with password') ?>">
-                <small style="color: var(--text-muted); display: block; margin-top: 4px;">
+                <small class="field-help">
                     <?= __('manage_ca_help_password', 'Note: If set, you will be prompted for this password whenever issuing certificates with this CA.') ?>
                 </small>
             </div>
@@ -176,8 +176,8 @@ $cas = $pdo->query("SELECT * FROM cas ORDER BY created_at DESC")->fetchAll();
                     <td><?=htmlspecialchars($ca['created_at'])?></td>
                     <td><?=htmlspecialchars($ca['valid_to'])?></td>
                     <td>
-                        <span class="badge" style="background-color: #0284c7; color: #fff; font-weight: bold; margin-right: 5px;"><?=$algo?></span>
-                        <span class="badge" style="background-color: #475569; color: #fff;"><?=intval($ca['key_bits'])?> bit</span>
+                        <span class="badge badge-algo"><?=$algo?></span>
+                        <span class="badge badge-bits"><?=intval($ca['key_bits'])?> bit</span>
                     </td>
                     <td>
                         <span class="badge <?=$isExpired ? 'badge-danger' : 'badge-success'?>">
@@ -186,10 +186,10 @@ $cas = $pdo->query("SELECT * FROM cas ORDER BY created_at DESC")->fetchAll();
                     </td>
                     <td>
                         <a href="index.php?action=download&type=ca_cert&id=<?=$ca['id']?>" class="btn btn-sm"><?= __('manage_ca_btn_export_crt', 'Export CRT') ?></a>
-                        <a href="index.php?action=download&type=ca_key&id=<?=$ca['id']?>" class="btn btn-sm" style="background-color:#64748b;"><?= __('manage_ca_btn_export_key', 'Export KEY') ?></a>
+                        <a href="index.php?action=download&type=ca_key&id=<?=$ca['id']?>" class="btn btn-sm btn-slate"><?= __('manage_ca_btn_export_key', 'Export KEY') ?></a>
                         
                         <!-- Form Sicuro per l'eliminazione tramite POST + CSRF -->
-                        <form method="POST" style="display:inline-block;" onsubmit="return confirm('<?= __('manage_ca_confirm_delete', 'Are you sure you want to delete this CA and invalidate all issued certificates?') ?>')">
+                        <form method="POST" class="inline-form" data-confirm="<?= htmlspecialchars(__('manage_ca_confirm_delete', 'Are you sure you want to delete this CA and invalidate all issued certificates?'), ENT_QUOTES, 'UTF-8') ?>">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
                             <input type="hidden" name="delete_ca_id" value="<?=$ca['id']?>">
                             <button type="submit" class="btn btn-sm btn-danger"><?= __('manage_ca_btn_delete', 'Delete') ?></button>
@@ -201,19 +201,3 @@ $cas = $pdo->query("SELECT * FROM cas ORDER BY created_at DESC")->fetchAll();
         </table>
     </div>
 </div>
-
-<script>
-// Scambio condizionale dei selettori (Bit RSA vs Curve ECC)
-document.getElementById('key_type').addEventListener('change', function() {
-    const rsaWrapper = document.getElementById('rsa_options_wrapper');
-    const eccWrapper = document.getElementById('ecc_options_wrapper');
-    
-    if (this.value === 'ecc') {
-        rsaWrapper.style.display = 'none';
-        eccWrapper.style.display = 'block';
-    } else {
-        rsaWrapper.style.display = 'block';
-        eccWrapper.style.display = 'none';
-    }
-});
-</script>
