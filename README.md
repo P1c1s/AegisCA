@@ -17,8 +17,8 @@
 ![PT](https://img.shields.io/badge/🇵🇹-Português-blue)
 ![RO](https://img.shields.io/badge/🇷🇴-Română-blue)
 
-![Docker Architectures](https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-red?style=flat&logo=docker)
-![GitHub Release](https://img.shields.io/github/v/release/P1c1s/AegisCA?color=red&style=flat)
+[![Docker Architectures](https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-red?style=flat&logo=docker)](https://github.com/P1c1s/AegisCA)
+[![GitHub Release](https://img.shields.io/github/v/release/P1c1s/AegisCA?color=red&style=flat)](https://github.com/P1c1s/AegisCA/releases)
 
 # Aegis CA 
 
